@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="timberline placeholder artwork">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f0e6"/>
+      <stop offset="0.5" stop-color="#ffffcd"/>
+      <stop offset="1" stop-color="#ffe5ad"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fffec6"/>
+      <stop offset="0.45" stop-color="#ffe5ad" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e4c78f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9b1"/>
+      <stop offset="1" stop-color="#eccf97"/>
+    </linearGradient>
+    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#778957"/>
+      <stop offset="1" stop-color="#5f713f"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d5f2d"/>
+      <stop offset="1" stop-color="#374917"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3f0d"/>
+      <stop offset="1" stop-color="#192b00"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="439.0" cy="318.8" r="322.7" fill="url(#sun)"/>
+  <circle cx="439.0" cy="318.8" r="94.9" fill="#ffffd3"/>
+  <path d="M -20 1240 L -20 574.3 Q 0.0 574.3 75.0 576.3 Q 150.0 578.4 225.0 554.7 Q 300.0 531.0 375.0 546.9 Q 450.0 562.9 525.0 564.6 Q 600.0 566.4 675.0 552.6 Q 750.0 538.7 825.0 535.3 T 920.0 531.8 L 920 1240 Z" fill="url(#r0)"/><path d="M -20 1240 L -20 710.6 Q 0.0 710.6 75.0 705.4 Q 150.0 700.3 225.0 730.5 Q 300.0 760.8 375.0 736.9 Q 450.0 713.0 525.0 715.9 Q 600.0 718.7 675.0 714.9 Q 750.0 711.1 825.0 706.0 T 920.0 701.0 L 920 1240 Z" fill="url(#r1)"/><path d="M -20 1240 L -20 875.0 Q 0.0 875.0 75.0 886.7 Q 150.0 898.4 225.0 926.5 Q 300.0 954.6 375.0 912.7 Q 450.0 870.7 525.0 905.0 Q 600.0 939.4 675.0 939.0 Q 750.0 938.5 825.0 890.3 T 920.0 842.0 L 920 1240 Z" fill="url(#r2)"/><path d="M -20 1240 L -20 1072.4 Q 0.0 1072.4 75.0 1071.3 Q 150.0 1070.1 225.0 1081.9 Q 300.0 1093.8 375.0 1070.4 Q 450.0 1047.1 525.0 1036.5 Q 600.0 1025.8 675.0 1023.2 Q 750.0 1020.6 825.0 1024.7 T 920.0 1028.8 L 920 1240 Z" fill="url(#r3)"/>
+  <rect x="14" y="14" width="872" height="1172" fill="none" stroke="#415321" stroke-opacity="0.3"/>
+</svg>

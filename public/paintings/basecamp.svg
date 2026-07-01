@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="basecamp placeholder artwork">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f0e6"/>
+      <stop offset="0.5" stop-color="#9daf7d"/>
+      <stop offset="1" stop-color="#7d8f5d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#96a876"/>
+      <stop offset="0.45" stop-color="#7d8f5d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5f713f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#819361"/>
+      <stop offset="1" stop-color="#677947"/>
+    </linearGradient>
+    <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e1bbc4"/>
+      <stop offset="1" stop-color="#c9a3ac"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7919a"/>
+      <stop offset="1" stop-color="#a17b84"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#97717a"/>
+      <stop offset="1" stop-color="#835d66"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1000" fill="url(#sky)"/>
+  <circle cx="711.9" cy="359.5" r="294.6" fill="url(#sun)"/>
+  <circle cx="711.9" cy="359.5" r="86.6" fill="#a3b583"/>
+  <path d="M -20 1040 L -20 495.4 Q 0.0 495.4 83.3 477.1 Q 166.7 458.7 250.0 477.5 Q 333.3 496.4 416.7 476.6 Q 500.0 456.9 583.3 476.6 Q 666.7 496.4 750.0 491.6 Q 833.3 486.8 916.7 477.2 T 1020.0 467.5 L 1020 1040 Z" fill="url(#r0)"/><path d="M -20 1040 L -20 639.4 Q 0.0 639.4 83.3 656.1 Q 166.7 672.8 250.0 655.7 Q 333.3 638.6 416.7 633.6 Q 500.0 628.5 583.3 649.4 Q 666.7 670.2 750.0 650.9 Q 833.3 631.7 916.7 623.8 T 1020.0 615.9 L 1020 1040 Z" fill="url(#r1)"/><path d="M -20 1040 L -20 737.6 Q 0.0 737.6 83.3 749.1 Q 166.7 760.5 250.0 754.9 Q 333.3 749.2 416.7 737.0 Q 500.0 724.7 583.3 737.0 Q 666.7 749.3 750.0 743.5 Q 833.3 737.7 916.7 735.0 T 1020.0 732.3 L 1020 1040 Z" fill="url(#r2)"/><path d="M -20 1040 L -20 899.5 Q 0.0 899.5 83.3 887.1 Q 166.7 874.7 250.0 867.5 Q 333.3 860.3 416.7 859.7 Q 500.0 859.1 583.3 879.4 Q 666.7 899.7 750.0 895.2 Q 833.3 890.8 916.7 888.5 T 1020.0 886.2 L 1020 1040 Z" fill="url(#r3)"/>
+  <rect x="14" y="14" width="972" height="972" fill="none" stroke="#ab858e" stroke-opacity="0.3"/>
+</svg>
