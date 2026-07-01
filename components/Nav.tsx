@@ -27,12 +27,15 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on navigation + lock the page behind it.
+  // Close on navigation, lock scroll while open, close on Escape.
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -40,9 +43,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-colors duration-700 ${
-          scrolled || open
-            ? "bg-paper/80 backdrop-blur-md"
-            : "bg-transparent backdrop-blur-0"
+          scrolled ? "bg-paper/80 backdrop-blur-md" : "bg-transparent"
         }`}
       >
         <nav className="shell flex items-center justify-between py-5 md:py-6">
@@ -69,78 +70,89 @@ export default function Nav() {
             })}
           </ul>
 
-          {/* Mobile toggle */}
+          {/* Mobile: open button */}
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
             aria-expanded={open}
-            className="relative z-50 flex h-10 w-10 items-center justify-center md:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-ink md:hidden"
           >
-            <span className="sr-only">Menu</span>
-            <span className="relative block h-4 w-6">
-              <motion.span
-                className="absolute left-0 block h-[1.5px] w-6 bg-ink"
-                animate={open ? { top: 7, rotate: 45 } : { top: 2, rotate: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <motion.span
-                className="absolute left-0 block h-[1.5px] w-6 bg-ink"
-                style={{ top: 12 }}
-                animate={open ? { rotate: -45, top: 7 } : { rotate: 0, top: 12 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </span>
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+              <path d="M4 8.5h18M4 17.5h18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </button>
         </nav>
       </div>
 
-      {/* Mobile full-screen menu */}
+      {/* Mobile full-screen menu — above the header, with its own close (X). */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-40 flex flex-col bg-paper md:hidden"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[60] flex h-[100dvh] flex-col bg-paper md:hidden"
+            role="dialog"
+            aria-modal="true"
           >
-            <div className="shell flex flex-1 flex-col justify-center gap-2">
+            {/* Overlay top bar mirrors the nav, with a clear X */}
+            <div className="shell flex items-center justify-between py-5">
+              <Link href="/" onClick={() => setOpen(false)} className="text-[26px]" aria-label={`${site.brand} — home`}>
+                <Logo />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="-mr-2 flex h-11 w-11 items-center justify-center text-ink"
+              >
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+                  <path d="M6 6l14 14M20 6L6 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Links */}
+            <nav className="shell flex flex-1 flex-col justify-center">
               {LINKS.map((link, i) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.08 + i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Link
                     href={link.href}
-                    className="font-display text-6xl text-ink"
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-ink/10 py-5 font-display text-5xl text-ink"
                   >
                     {link.label}
                   </Link>
                 </motion.div>
               ))}
+            </nav>
+
+            {/* Socials + email */}
+            <div className="shell flex flex-col gap-4 pb-[max(2rem,env(safe-area-inset-bottom))]">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                {site.socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="eyebrow hover:text-ink"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+              <a href={`mailto:${site.email}`} className="text-sm text-ink-soft">
+                {site.email}
+              </a>
             </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              className="shell flex flex-wrap gap-x-6 gap-y-2 pb-12"
-            >
-              {site.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="eyebrow hover:text-ink"
-                >
-                  {s.label}
-                </a>
-              ))}
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
