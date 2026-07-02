@@ -155,7 +155,7 @@ export default function Lightbox({
 function statusValue(p: Painting): string {
   if (p.availability === "sold") return "Sold";
   if (p.availability === "commission") return "Commission only";
-  return formatPrice(p) ?? "Available";
+  return formatPrice(p) ?? "One of one";
 }
 
 function PieceCta({
@@ -201,7 +201,7 @@ function PieceCta({
         type="button"
         onClick={buy}
         disabled={loading}
-        className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full bg-berry px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep disabled:opacity-60"
       >
         {loading ? "Taking you to checkout…" : `Buy — ${price}`}
         {!loading && <span aria-hidden>→</span>}
@@ -212,7 +212,7 @@ function PieceCta({
   return (
     <a
       href={`mailto:${site.email}?subject=${encodeURIComponent(`Inquiry — ${painting.title}`)}`}
-      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep"
+      className="inline-flex items-center gap-2 rounded-full bg-berry px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep"
     >
       {painting.availability === "commission" ? "Commission a piece" : "Inquire about this piece"}
       <span aria-hidden>→</span>

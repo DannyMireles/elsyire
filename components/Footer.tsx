@@ -13,7 +13,7 @@ export default function Footer() {
         <Reveal>
           <div className="flex flex-col gap-14 md:flex-row md:items-end md:justify-between">
             <div className="max-w-md">
-              <Link href="/" className="text-[34px]" aria-label={`${site.brand} — home`}>
+              <Link href="/" className="text-[44px] md:text-[52px]" aria-label={`${site.brand} — home`}>
                 <Logo />
               </Link>
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">
@@ -32,7 +32,7 @@ export default function Footer() {
                   { label: "About", href: "/about" },
                   { label: "Contact", href: "/contact" },
                 ].map((l) => (
-                  <Link key={l.href} href={l.href} className="link-underline w-fit text-ink-soft hover:text-ink">
+                  <Link key={l.href} href={l.href} className="link-underline w-fit text-ink-soft hover:text-berry">
                     {l.label}
                   </Link>
                 ))}
@@ -46,14 +46,14 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-underline w-fit text-ink-soft hover:text-ink"
+                    className="link-underline w-fit text-ink-soft hover:text-berry"
                   >
                     {s.label}
                   </a>
                 ))}
                 <a
                   href={`mailto:${site.email}`}
-                  className="link-underline mt-1 w-fit text-ink-soft hover:text-ink"
+                  className="link-underline mt-1 w-fit text-ink-soft hover:text-berry"
                 >
                   {site.email}
                 </a>
@@ -66,7 +66,7 @@ export default function Footer() {
           <span>
             © {year} {site.brand}. All works © {site.artist}.
           </span>
-          <span className="font-hand text-base text-ink-soft">made with care</span>
+          <span className="font-hand text-2xl text-berry">painted slowly</span>
         </div>
       </div>
     </footer>

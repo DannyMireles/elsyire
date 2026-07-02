@@ -1,5 +1,5 @@
 /**
- * The "elsy ire" bird — a little hand-drawn duck/bird submark from the brand
+ * A legacy bird submark from the earlier brand direction.
  * guide. Single colour via `currentColor`; the eye and wing are negative space
  * so it reads on any background. Size it with width/height or font-size + em.
  */

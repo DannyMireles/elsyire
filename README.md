@@ -1,4 +1,4 @@
-# elsy ire
+# Elsy Aria
 
 A calm, artsy portfolio **and shop** for **Elsy's** original paintings.
 Next.js (App Router) · Tailwind v4 · Motion · Lenis · Stripe.
@@ -16,11 +16,10 @@ npm run art     # regenerate placeholder artwork
 - **Smooth inertial scrolling** (Lenis) and **everything reveals on scroll**
   (`components/Reveal.tsx`). The hero shows a **living wall** that cross-fades
   through the featured pieces so real work appears instantly.
-- Earthy brand palette (cream, cocoa brown, berry, mauve, olive, gold) from the
-  brand guide. Tokens live in `app/globals.css` under `@theme`.
-- The **bird submark** ([components/BirdMark.tsx](components/BirdMark.tsx)) sits beside the wordmark
-  and is the favicon (`app/icon.svg`).
-- Fonts: **Fraunces** (display), **Jost** (UI), **Caveat** (the wordmark).
+- Warm paper, warm charcoal, and pink signature accent tokens live in
+  `app/globals.css` under `@theme`.
+- The logo is a live-text cursive signature in [components/Logo.tsx](components/Logo.tsx).
+- Fonts: **Playfair Display** (headings), **Inter** (body), **Alex Brush** (logo).
 
 ## Selling art — the studio at `/admin`
 
@@ -66,7 +65,7 @@ which auto-selects a backend:
 
 Because Vercel's filesystem is ephemeral, uploads + edits must live in Blob:
 
-1. `git init && git add . && git commit -m "elsy ire"` then push to GitHub.
+1. `git init && git add . && git commit -m "elsy aria"` then push to GitHub.
 2. Import the repo at vercel.com → New Project.
 3. **Storage → Create → Blob store**, link it to the project. This injects
    `BLOB_READ_WRITE_TOKEN` automatically — the store switches to Blob on deploy.
@@ -87,7 +86,7 @@ the gallery looks complete on first deploy — real uploads replace them per pie
 2. **Social handles + email** → `lib/site.ts` (placeholders to replace).
 3. **Real photos** → upload via the studio, or drop files in `public/paintings/`
    and set `image` in the seed. Placeholders regenerate with `npm run art`.
-4. **Logo** → the `elsy ire` wordmark is live text (`components/Logo.tsx`); swap
+4. **Logo** → the `Elsy Aria` wordmark is live text (`components/Logo.tsx`); swap
    for a transparent PNG/SVG anytime.
 
 ## Structure

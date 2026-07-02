@@ -1,34 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Jost, Caveat } from "next/font/google";
+import { Alex_Brush, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 import { ToastProvider } from "@/components/ui/toast";
 import { site } from "@/lib/site";
 
-// Elegant serif for display, clean geometric sans for everything else,
-// and a soft brush hand for the wordmark.
-const fraunces = Fraunces({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
   display: "swap",
   style: ["normal", "italic"],
 });
 
-const jost = Jost({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-jost",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const caveat = Caveat({
+const alexBrush = Alex_Brush({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-alex-brush",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elsyire.com"),
+  metadataBase: new URL("https://elsyaria.com"),
   title: {
     default: `${site.brand} — original paintings by ${site.artist}`,
     template: `%s · ${site.brand}`,
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f0e6",
+  themeColor: "#f7f1e8",
 };
 
 export default function RootLayout({
@@ -51,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jost.variable} ${caveat.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${alexBrush.variable}`}
     >
       <body className="antialiased">
         <ToastProvider>{children}</ToastProvider>

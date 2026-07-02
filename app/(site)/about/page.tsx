@@ -12,18 +12,18 @@ export const metadata: Metadata = {
 const PROCESS = [
   {
     step: "01",
-    title: "A sketch, first",
-    body: "Every piece starts loose — a posture, a scarf, a feeling of somewhere cold and kind.",
+    title: "Look twice",
+    body: "A subject starts with the thing that keeps pulling my eye back - an animal, a tree, a flower, a sky.",
   },
   {
     step: "02",
-    title: "Built in layers",
-    body: "Colour goes down warm to cool, thin to thick, until the character starts to look back at you.",
+    title: "Paint slowly",
+    body: "I build each piece by hand in layers, letting the color and shape settle before moving on.",
   },
   {
     step: "03",
-    title: "Framed to stay",
-    body: "Finished, sealed, and framed by hand so it arrives ready for the wall it was made for.",
+    title: "Bring it indoors",
+    body: "The finished work is meant to make a room feel closer to the outside.",
   },
 ];
 
@@ -40,24 +40,25 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
-              I paint the animals of the high country the way I like to imagine
-              them — off the clock, bundled in wool, poles in hand, headed
-              somewhere quiet and cold and beautiful.
+              I started painting as a kid, when my parents signed me up for
+              lessons, and it&apos;s been on-and-off ever since. This year I got
+              more intentional about it. Turns out painting is the only thing
+              that actually slows my brain down.
             </p>
             <p>
-              It started as a mural on a brick wall and turned into a whole world:
-              rams in cable-knit sweaters, foxes in scarves, hares who have clearly
-              thought a lot about nothing at all. Each one is painted by hand, in
-              warm earth tones, with a little bit of a wink.
+              I paint animals, trees, flowers - nature brought indoors. Three
+              years in Colorado had a lot to do with that, watching other
+              artists pull straight from the mountains around them. Texas
+              sunsets do it for me now.
             </p>
             <p>
-              Everything here is an original. If you&apos;d like something made just
-              for your space, commissions are always open.
+              Elsy Aria: paintings made slowly, by hand, of the things outside
+              worth looking at twice.
             </p>
           </div>
           <Link
             href="/contact"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
+            className="mt-10 inline-flex items-center gap-2 rounded-full bg-berry px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
           >
             Say hello →
           </Link>

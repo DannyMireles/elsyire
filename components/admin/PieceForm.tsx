@@ -80,7 +80,7 @@ export default function PieceForm({ piece }: { piece?: Painting }) {
 
       <div>
         <label className={LABEL} htmlFor="title">Title</label>
-        <input id="title" name="title" required defaultValue={piece?.title} className={FIELD} placeholder="The Ramble" />
+        <input id="title" name="title" required defaultValue={piece?.title} className={FIELD} placeholder="Unruffled" />
       </div>
 
       <div>

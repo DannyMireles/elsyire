@@ -16,8 +16,7 @@ import { seedPaintings as paintings } from "../lib/seed.ts";
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, "..", "public", "paintings");
 
-const PAPER_TOP = "#f5f0e6";
-const PAPER_BOTTOM = "#e7dbc4";
+const PAPER_TOP = "#f7f1e8";
 
 const dims = {
   portrait: { w: 900, h: 1200 },

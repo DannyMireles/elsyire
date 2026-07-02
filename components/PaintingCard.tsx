@@ -26,7 +26,13 @@ export default function PaintingCard({
   const tag = TAG_LABEL[painting.availability];
   const image = imageFor(painting);
   const price = formatPrice(painting);
-  const meta = [painting.medium, painting.dimensions].filter(Boolean).join(" · ");
+  const meta = [
+    painting.medium,
+    painting.dimensions,
+    painting.availability === "available" ? "One of one" : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <button
@@ -51,7 +57,7 @@ export default function PaintingCard({
         <div className="absolute inset-0 bg-ink/0 transition-colors duration-700 ease-silk group-hover:bg-ink/[0.06]" />
 
         {tag && (
-          <span className="absolute left-3 top-3 rounded-full bg-paper/85 px-3 py-1 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-ink-soft backdrop-blur-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-paper/85 px-3 py-1 text-[0.62rem] font-medium uppercase text-ink-soft backdrop-blur-sm">
             {tag}
           </span>
         )}

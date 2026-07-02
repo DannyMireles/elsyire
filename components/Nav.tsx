@@ -27,8 +27,7 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close on navigation, lock scroll while open, close on Escape.
-  useEffect(() => setOpen(false), [pathname]);
+  // Lock scroll while open and close on Escape.
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -47,7 +46,7 @@ export default function Nav() {
         }`}
       >
         <nav className="shell flex items-center justify-between py-5 md:py-6">
-          <Link href="/" className="text-[26px] md:text-[30px]" aria-label={`${site.brand} — home`}>
+          <Link href="/" className="text-[36px] md:text-[44px]" aria-label={`${site.brand} — home`}>
             <Logo />
           </Link>
 
@@ -59,8 +58,8 @@ export default function Nav() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`link-underline text-[0.95rem] tracking-wide transition-colors ${
-                      active ? "text-ink" : "text-ink-soft hover:text-ink"
+                    className={`link-underline text-[0.95rem] transition-colors ${
+                      active ? "text-berry" : "text-ink-soft hover:text-berry"
                     }`}
                   >
                     {link.label}
@@ -99,7 +98,7 @@ export default function Nav() {
           >
             {/* Overlay top bar mirrors the nav, with a clear X */}
             <div className="shell flex items-center justify-between py-5">
-              <Link href="/" onClick={() => setOpen(false)} className="text-[26px]" aria-label={`${site.brand} — home`}>
+              <Link href="/" onClick={() => setOpen(false)} className="text-[38px]" aria-label={`${site.brand} — home`}>
                 <Logo />
               </Link>
               <button
@@ -143,7 +142,7 @@ export default function Nav() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="eyebrow hover:text-ink"
+                    className="eyebrow hover:text-berry"
                   >
                     {s.label}
                   </a>

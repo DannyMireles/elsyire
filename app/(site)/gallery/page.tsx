@@ -6,7 +6,7 @@ import { listPaintings } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "The full collection of original paintings by Elsy.",
+  description: "First piece from the studio: Unruffled, an original acrylic painting by Elsy.",
 };
 
 export default async function GalleryPage() {
@@ -16,9 +16,9 @@ export default async function GalleryPage() {
   return (
     <div className="shell pt-36 pb-8 md:pt-44">
       <SectionHeader
-        eyebrow="The collection"
-        title="Every piece, in one place"
-        lede="Originals and commissions. Tap any painting to see it up close, with size, medium and availability."
+        eyebrow="First piece from the studio"
+        title="Unruffled"
+        lede="A great horned owl holds its post on a saguaro, entirely unbothered, while the sky behind it melts into cotton candy pink."
       />
 
       <div className="mt-16 md:mt-20">

@@ -18,7 +18,7 @@ import { seedPaintings, defaultSettings } from "./seed";
 
 type Key = "paintings" | "settings";
 
-const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const hasBlobStore = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const FILE: Record<Key, string> = {
@@ -70,11 +70,11 @@ async function writeBlob<T>(key: Key, data: T): Promise<void> {
 // ── unified read/write ───────────────────────────────────────────────────
 
 function readJson<T>(key: Key, fallback: T): Promise<T> {
-  return useBlob() ? readBlob(key, fallback) : readFile(FILE[key], fallback);
+  return hasBlobStore() ? readBlob(key, fallback) : readFile(FILE[key], fallback);
 }
 
 function writeJson<T>(key: Key, data: T): Promise<void> {
-  return useBlob() ? writeBlob(key, data) : writeFile(FILE[key], data);
+  return hasBlobStore() ? writeBlob(key, data) : writeFile(FILE[key], data);
 }
 
 /** Persists an uploaded image and returns its URL (Blob URL or /uploads path). */
@@ -83,7 +83,7 @@ export async function saveImage(file: File): Promise<string> {
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const name = `${randomUUID()}.${ext}`;
 
-  if (useBlob()) {
+  if (hasBlobStore()) {
     const { put } = await import("@vercel/blob");
     const { url } = await put(`uploads/${name}`, bytes, {
       access: "public",

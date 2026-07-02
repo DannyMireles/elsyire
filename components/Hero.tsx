@@ -34,23 +34,6 @@ export default function Hero({ pieces }: { pieces: Painting[] }) {
 
   return (
     <section className="relative flex min-h-[90svh] items-center overflow-hidden pt-28">
-      {!reduced && (
-        <>
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -left-24 top-16 h-[30rem] w-[30rem] rounded-full bg-mauve/50 blur-[90px]"
-            animate={{ x: [0, 40, 0], y: [0, -28, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -right-16 bottom-0 h-[26rem] w-[26rem] rounded-full bg-gold-soft/50 blur-[90px]"
-            animate={{ x: [0, -32, 0], y: [0, 22, 0] }}
-            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </>
-      )}
-
       <div className="shell relative grid w-full items-center gap-12 md:grid-cols-[1fr_1.05fr] md:gap-16">
         {/* Words */}
         <div>
@@ -67,19 +50,19 @@ export default function Hero({ pieces }: { pieces: Painting[] }) {
           </h1>
           <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href="/gallery"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
+              href="/contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-berry px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
             >
-              See the collection
+              Commission a piece
               <span className="transition-transform duration-500 ease-silk group-hover:translate-x-1">
                 →
               </span>
             </Link>
             <Link
-              href="/contact"
-              className="link-underline px-1 py-3.5 text-sm text-ink-soft hover:text-ink"
+              href="/gallery"
+              className="link-underline px-1 py-3.5 text-sm text-ink-soft hover:text-berry"
             >
-              Commission a piece
+              View Unruffled
             </Link>
           </motion.div>
         </div>
@@ -92,7 +75,7 @@ export default function Hero({ pieces }: { pieces: Painting[] }) {
             transition={{ duration: 1, delay: 0.25, ease: EASE }}
             className="relative mx-auto w-full max-w-md"
           >
-            <Link href="/gallery" aria-label="See the collection" className="group block">
+            <Link href="/gallery" aria-label="View Unruffled" className="group block">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-paper-deep shadow-[0_40px_90px_-50px_rgba(47,32,41,0.55)]">
                 <AnimatePresence mode="popLayout">
                   <motion.div

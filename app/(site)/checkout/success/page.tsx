@@ -18,11 +18,11 @@ export default function CheckoutSuccessPage() {
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Link
           href="/gallery"
-          className="rounded-full bg-ink px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
+          className="rounded-full bg-berry px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
         >
-          Back to the collection
+          Back to the piece
         </Link>
-        <a href={`mailto:${site.email}`} className="link-underline px-1 py-3.5 text-sm text-ink-soft hover:text-ink">
+        <a href={`mailto:${site.email}`} className="link-underline px-1 py-3.5 text-sm text-ink-soft hover:text-berry">
           {site.email}
         </a>
       </div>
