@@ -2,28 +2,37 @@
 
 /*
   Elsy Aria — design tokens
-  Warm paper, warm charcoal text, and a pink signature accent.
+  Finalized to the brand guide: warm cream paper, deep cocoa ink, and an
+  earthy accent family — berry, dusty mauve, olive, gold.
 */
 @theme {
-  --color-paper: #f7f1e8;
-  --color-paper-deep: #faf3ea;
-  --color-paper-warm: #efe4d5;
+  /* Surfaces — brand cream (F5F0E6) */
+  --color-paper: #f5f0e6;
+  --color-paper-deep: #ede5d5;
+  --color-paper-warm: #f0e9db;
 
-  --color-ink: #3a332e;
-  --color-ink-soft: #6f6258;
-  --color-ink-faint: #9b8c80;
+  /* Ink — brand cocoa (5C3A3A) with derived secondary tones.
+     ink-soft stays AA-legible on all surfaces; ink-faint is for
+     de-emphasised, non-essential text only. */
+  --color-ink: #5c3a3a;
+  --color-ink-soft: #7a5854;
+  --color-ink-faint: #93756b;
 
-  --color-berry: #d94f70;
-  --color-berry-deep: #b83e5b;
+  /* Berry — brand 8A4F5A, the signature accent */
+  --color-berry: #8a4f5a;
+  --color-berry-deep: #6e3d47;
 
-  --color-mauve: #e05c7e;
-  --color-mauve-soft: #f3c7d2;
+  /* Mauve — brand C9A3AC */
+  --color-mauve: #c9a3ac;
+  --color-mauve-soft: #e6d2d8;
 
-  --color-olive: #6f7d5f;
-  --color-olive-deep: #4f5d42;
+  /* Olive — brand 5F713F */
+  --color-olive: #5f713f;
+  --color-olive-deep: #4a5931;
 
-  --color-gold: #c9954d;
-  --color-gold-soft: #e9c98b;
+  /* Gold — brand C99A4A */
+  --color-gold: #c99a4a;
+  --color-gold-soft: #e6cb95;
 
   /* Fonts (wired up in layout.tsx via next/font) */
   --font-display: var(--font-playfair), "Times New Roman", serif;
@@ -79,14 +88,14 @@
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.03;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    background: var(--color-berry);
-    color: var(--color-paper);
+    background: var(--color-mauve);
+    color: var(--color-ink);
   }
 
   h1,
@@ -95,8 +104,8 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.02;
+    letter-spacing: -0.01em;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
@@ -129,11 +138,77 @@
   /* Small tracked uppercase label — the connective tissue of the layout. */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
+  }
+
+  /*
+    The two button voices, used everywhere for a consistent hand feel:
+    primary = berry pill; ghost = hairline pill.
+  */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-berry);
+    color: var(--color-paper);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.875rem 1.75rem;
+    transition:
+      background-color 0.4s var(--ease-silk),
+      transform 0.4s var(--ease-silk),
+      box-shadow 0.4s var(--ease-silk);
+  }
+  .btn-primary:hover {
+    background: var(--color-berry-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--color-berry) 65%, transparent);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.8125rem 1.75rem;
+    transition:
+      border-color 0.4s var(--ease-silk),
+      color 0.4s var(--ease-silk),
+      transform 0.4s var(--ease-silk);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-berry);
+    color: var(--color-berry-deep);
+    transform: translateY(-1px);
+  }
+
+  /* Compact modifier for tight spots (nav, toasts). */
+  .btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Gallery-frame treatment: hairline + cream mat around an artwork. */
+  .frame {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    background: var(--color-paper-warm);
+    padding: clamp(0.5rem, 1.4vw, 0.875rem);
   }
 
   /* Understated line link with a paint-swipe underline on hover. */

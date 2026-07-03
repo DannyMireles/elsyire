@@ -56,21 +56,22 @@ export default function AboutPage() {
               worth looking at twice.
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-berry px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
-          >
-            Say hello →
-          </Link>
+          <div className="mt-10">
+            <Link href="/contact" className="btn-primary">
+              Say hello <span aria-hidden>→</span>
+            </Link>
+          </div>
         </Reveal>
 
         <Reveal delay={0.12}>
           {/* Portrait slot — drop a photo of Elsy here later. */}
-          <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-gradient-to-br from-berry via-mauve to-olive">
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/15 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-center pb-10">
-              <span className="font-hand text-5xl text-paper drop-shadow-sm">{site.artist}</span>
-            </figcaption>
+          <figure className="frame shadow-[0_40px_80px_-48px_rgba(92,58,58,0.5)]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-berry via-mauve to-olive">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/15 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-center pb-10">
+                <span className="font-hand text-5xl text-paper drop-shadow-sm">{site.artist}</span>
+              </figcaption>
+            </div>
           </figure>
         </Reveal>
       </section>

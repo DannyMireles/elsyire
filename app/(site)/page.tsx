@@ -69,16 +69,13 @@ export default async function Home() {
           <h2 className="mx-auto mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
             Have a wall that could use a friend?
           </h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-berry px-8 py-4 text-sm text-paper transition-colors hover:bg-berry-deep"
-            >
-              Commission a piece →
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/contact" className="btn-primary">
+              Commission a piece <span aria-hidden>→</span>
             </Link>
             <a
               href={`mailto:${site.email}`}
-              className="link-underline px-2 py-4 text-sm text-ink-soft hover:text-berry"
+              className="link-underline px-2 py-3.5 text-sm text-ink-soft hover:text-berry"
             >
               {site.email}
             </a>

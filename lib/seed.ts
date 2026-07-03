@@ -20,7 +20,7 @@ export const seedPaintings: Painting[] = [
       "A great horned owl holds its post on a saguaro, entirely unbothered, while the sky behind it melts into cotton candy pink. Original piece, made by hand.",
     featured: true,
     order: 0,
-    tones: ["#d94f70", "#faf3ea"],
+    tones: ["#8a4f5a", "#c9a3ac"],
   },
 ];
 

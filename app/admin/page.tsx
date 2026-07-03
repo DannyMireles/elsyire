@@ -36,7 +36,7 @@ export default async function AdminDashboard({
           </div>
           <Link
             href="/admin/new"
-            className="rounded-full bg-ink px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep"
+            className="btn-primary"
           >
             + New piece
           </Link>

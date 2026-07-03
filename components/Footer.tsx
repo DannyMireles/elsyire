@@ -4,69 +4,71 @@ import Logo from "./Logo";
 import Reveal from "./Reveal";
 import { site } from "@/lib/site";
 
+const NAV = [
+  { label: "Work", href: "/gallery" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-32 border-t border-ink/10 bg-paper-deep/60">
-      <div className="shell py-20">
+    <footer className="relative mt-28 border-t border-ink/10 bg-paper-deep/50 md:mt-36">
+      <div className="shell pb-10 pt-16 md:pt-20">
         <Reveal>
-          <div className="flex flex-col gap-14 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-md">
-              <Link href="/" className="text-[44px] md:text-[52px]" aria-label={`${site.brand} — home`}>
+          <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-16">
+            {/* Brand */}
+            <div className="max-w-sm">
+              <Link href="/" className="text-[42px]" aria-label={`${site.brand} — home`}>
                 <Logo />
               </Link>
-              <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-                {site.tagline}
-              </p>
-              <p className="mt-2 text-sm text-ink-faint">
-                Paintings by {site.artist} · {site.location}
-              </p>
+              <p className="mt-5 leading-relaxed text-ink-soft">{site.tagline}</p>
             </div>
 
-            <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
-              <nav className="flex flex-col gap-3">
-                <span className="eyebrow mb-1">Explore</span>
-                {[
-                  { label: "Work", href: "/gallery" },
-                  { label: "About", href: "/about" },
-                  { label: "Contact", href: "/contact" },
-                ].map((l) => (
-                  <Link key={l.href} href={l.href} className="link-underline w-fit text-ink-soft hover:text-berry">
-                    {l.label}
-                  </Link>
-                ))}
-              </nav>
-
-              <div className="flex flex-col gap-3">
-                <span className="eyebrow mb-1">Elsewhere</span>
-                {site.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-underline w-fit text-ink-soft hover:text-berry"
-                  >
-                    {s.label}
-                  </a>
-                ))}
-                <a
-                  href={`mailto:${site.email}`}
-                  className="link-underline mt-1 w-fit text-ink-soft hover:text-berry"
+            {/* Explore */}
+            <nav className="flex flex-col gap-3" aria-label="Footer">
+              <span className="eyebrow mb-1">Explore</span>
+              {NAV.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="link-underline w-fit text-[0.95rem] text-ink-soft transition-colors hover:text-berry"
                 >
-                  {site.email}
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Elsewhere */}
+            <div className="flex flex-col gap-3">
+              <span className="eyebrow mb-1">Elsewhere</span>
+              {site.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline w-fit text-[0.95rem] text-ink-soft transition-colors hover:text-berry"
+                >
+                  {s.label}
                 </a>
-              </div>
+              ))}
+              <a
+                href={`mailto:${site.email}`}
+                className="link-underline mt-1 w-fit text-[0.95rem] text-ink-soft transition-colors hover:text-berry"
+              >
+                {site.email}
+              </a>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 pt-8 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-ink/10 pt-6 text-[0.8rem] text-ink-soft sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {year} {site.brand}. All works © {site.artist}.
           </span>
-          <span className="font-hand text-2xl text-berry">painted slowly</span>
+          <span className="font-hand text-[1.35rem] leading-none text-berry">painted slowly</span>
         </div>
       </div>
     </footer>

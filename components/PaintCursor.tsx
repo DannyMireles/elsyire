@@ -8,8 +8,9 @@ import { useEffect, useRef } from "react";
  * the work. Retracts when still. Off on touch + for reduced motion.
  */
 
-// The brand accent family — mauve, berry, gold, olive.
+// The brand accent family — mauve leads, with berry, gold and olive passing through.
 const PALETTE = ["#c9a3ac", "#8a4f5a", "#c99a4a", "#5f713f", "#c9a3ac"];
+
 const BRISTLES = 7;
 
 interface Dab {

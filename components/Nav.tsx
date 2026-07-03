@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 import Logo from "./Logo";
 import { site } from "@/lib/site";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 const LINKS = [
   { label: "Work", href: "/gallery" },
@@ -27,13 +28,14 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock scroll while open and close on Escape.
+  // Lock scroll (CSS + Lenis) while open and close on Escape.
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) lockScroll();
+    else unlockScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = "";
+      unlockScroll();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -41,24 +43,26 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`transition-colors duration-700 ${
-          scrolled ? "bg-paper/80 backdrop-blur-md" : "bg-transparent"
+        className={`border-b transition-[background-color,border-color] duration-700 ${
+          scrolled
+            ? "border-ink/10 bg-paper/85 backdrop-blur-md"
+            : "border-transparent bg-transparent"
         }`}
       >
-        <nav className="shell flex items-center justify-between py-5 md:py-6">
+        <nav className="shell flex items-center justify-between py-4 md:py-5">
           <Link href="/" className="text-[36px] md:text-[44px]" aria-label={`${site.brand} — home`}>
             <Logo />
           </Link>
 
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-10 md:flex">
-            {LINKS.map((link) => {
+          {/* Desktop links — Contact becomes the Commission CTA */}
+          <ul className="hidden items-center gap-9 md:flex">
+            {LINKS.filter((l) => l.href !== "/contact").map((link) => {
               const active = pathname === link.href;
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`link-underline text-[0.95rem] transition-colors ${
+                    className={`link-underline text-[0.9rem] transition-colors ${
                       active ? "text-berry" : "text-ink-soft hover:text-berry"
                     }`}
                   >
@@ -67,6 +71,11 @@ export default function Nav() {
                 </li>
               );
             })}
+            <li>
+              <Link href="/contact" className="btn-ghost btn-sm">
+                Commission
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile: open button */}
@@ -92,13 +101,14 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
+            data-lenis-prevent
             className="fixed inset-0 z-[60] flex h-[100dvh] flex-col bg-paper md:hidden"
             role="dialog"
             aria-modal="true"
           >
-            {/* Overlay top bar mirrors the nav, with a clear X */}
-            <div className="shell flex items-center justify-between py-5">
-              <Link href="/" onClick={() => setOpen(false)} className="text-[38px]" aria-label={`${site.brand} — home`}>
+            {/* Overlay top bar mirrors the nav exactly, with a clear X */}
+            <div className="shell flex items-center justify-between py-4">
+              <Link href="/" onClick={() => setOpen(false)} className="text-[36px]" aria-label={`${site.brand} — home`}>
                 <Logo />
               </Link>
               <button

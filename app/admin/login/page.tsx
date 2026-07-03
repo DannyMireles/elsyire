@@ -32,10 +32,7 @@ export default async function LoginPage({
 
           {error && <p className="text-sm text-berry-deep">That password didn&apos;t match. Try again.</p>}
 
-          <button
-            type="submit"
-            className="w-full rounded-full bg-ink px-6 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
-          >
+          <button type="submit" className="btn-primary w-full">
             Enter the studio
           </button>
         </form>

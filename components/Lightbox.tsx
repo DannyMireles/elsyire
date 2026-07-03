@@ -2,13 +2,17 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { aspectFor, formatPrice, imageFor, isPlaceholder, type Painting } from "@/lib/paintings";
 import { site } from "@/lib/site";
 import { useToast } from "@/components/ui/toast";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export default function Lightbox({
   items,
@@ -25,6 +29,8 @@ export default function Lightbox({
 }) {
   const open = index !== null;
   const painting = index !== null ? items[index] : null;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const restoreFocusTo = useRef<HTMLElement | null>(null);
 
   const go = useCallback(
     (dir: 1 | -1) => {
@@ -34,26 +40,54 @@ export default function Lightbox({
     [index, items.length, onNav],
   );
 
+  // Lock the page + move focus into the dialog while open; restore both after.
+  useEffect(() => {
+    if (!open) return;
+    restoreFocusTo.current = document.activeElement as HTMLElement | null;
+    lockScroll();
+    dialogRef.current?.focus();
+    return () => {
+      unlockScroll();
+      restoreFocusTo.current?.focus?.();
+    };
+  }, [open]);
+
+  // Keyboard: Escape closes, arrows navigate, Tab stays inside the dialog.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = [
+          ...dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+        ].filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || active === dialogRef.current)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, go, onClose]);
 
   return (
     <AnimatePresence>
       {open && painting && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-paper/92 px-5 py-20 backdrop-blur-xl md:px-16"
+          ref={dialogRef}
+          tabIndex={-1}
+          data-lenis-prevent
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-paper/95 px-5 py-20 outline-none backdrop-blur-xl md:px-16"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -110,24 +144,26 @@ export default function Lightbox({
               transition={{ duration: 0.5, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div
-                className="relative w-full max-w-[min(70vh,42rem)] shrink-0 overflow-hidden rounded-[3px] shadow-[0_30px_80px_-40px_rgba(47,32,41,0.5)]"
-                style={{ aspectRatio: aspectFor[painting.orientation] }}
-              >
-                <Image
-                  src={imageFor(painting)}
-                  alt={painting.title}
-                  fill
-                  sizes="(max-width: 768px) 90vw, 42rem"
-                  unoptimized={isPlaceholder(imageFor(painting))}
-                  className="object-cover"
-                  priority
-                />
+              <div className="frame w-full max-w-[min(70vh,42rem)] shrink-0 shadow-[0_30px_80px_-40px_rgba(92,58,58,0.5)]">
+                <div
+                  className="relative w-full overflow-hidden bg-paper-deep"
+                  style={{ aspectRatio: aspectFor[painting.orientation] }}
+                >
+                  <Image
+                    src={imageFor(painting)}
+                    alt={painting.title}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 42rem"
+                    unoptimized={isPlaceholder(imageFor(painting))}
+                    className="object-cover"
+                    priority
+                  />
+                </div>
               </div>
 
               <div className="w-full max-w-sm">
                 {painting.year && <p className="eyebrow">{painting.year}</p>}
-                <h2 className="mt-3 font-display text-4xl text-ink md:text-5xl">
+                <h2 className="mt-3 font-display text-4xl italic text-ink md:text-[2.75rem]">
                   {painting.title}
                 </h2>
                 {painting.story && (
@@ -201,7 +237,7 @@ function PieceCta({
         type="button"
         onClick={buy}
         disabled={loading}
-        className="inline-flex items-center gap-2 rounded-full bg-berry px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep disabled:opacity-60"
+        className="btn-primary disabled:opacity-60"
       >
         {loading ? "Taking you to checkout…" : `Buy — ${price}`}
         {!loading && <span aria-hidden>→</span>}
@@ -212,7 +248,7 @@ function PieceCta({
   return (
     <a
       href={`mailto:${site.email}?subject=${encodeURIComponent(`Inquiry — ${painting.title}`)}`}
-      className="inline-flex items-center gap-2 rounded-full bg-berry px-6 py-3 text-sm text-paper transition-colors hover:bg-berry-deep"
+      className="btn-primary"
     >
       {painting.availability === "commission" ? "Commission a piece" : "Inquire about this piece"}
       <span aria-hidden>→</span>

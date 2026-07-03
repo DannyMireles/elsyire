@@ -26,12 +26,12 @@ export default function Reveal({
 }: RevealProps) {
   const reduced = useReducedMotion();
 
-  if (reduced) return <div className={className}>{children}</div>;
-
+  // Same tree on server and client (no conditional structure) — reduced-motion
+  // users just skip the animation, avoiding hydration mismatches.
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}

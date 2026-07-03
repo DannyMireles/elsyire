@@ -6,6 +6,9 @@ import Lenis from "lenis";
 /**
  * Buttery inertial scrolling via Lenis. Mounts once at the root, drives a
  * single rAF loop, and bows out entirely for reduced-motion users.
+ *
+ * Overlays (lightbox, mobile menu) pause it via `window.lenis.stop()` — the
+ * CSS overflow lock alone doesn't stop Lenis, which scrolls programmatically.
  */
 export default function SmoothScroll() {
   useEffect(() => {
@@ -17,9 +20,12 @@ export default function SmoothScroll() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.6,
+      // Kill in-flight inertia when a link is clicked, so the next page isn't
+      // yanked back toward the previous page's scroll target.
+      stopInertiaOnNavigate: true,
     });
 
-    // Handy escape hatch for anchor links / debugging: window.lenis.scrollTo(...)
+    // Shared handle for overlays + anchor links: window.lenis
     (window as unknown as { lenis?: Lenis }).lenis = lenis;
 
     let raf = 0;

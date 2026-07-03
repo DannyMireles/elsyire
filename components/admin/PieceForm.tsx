@@ -155,11 +155,11 @@ export default function PieceForm({ piece }: { piece?: Painting }) {
         <div className="space-y-4">
           <div>
             <label className="mb-1 block text-sm text-ink-soft" htmlFor="mainImage">Main image</label>
-            <input id="mainImage" name="mainImage" type="file" accept="image/*" className="text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-paper" />
+            <input id="mainImage" name="mainImage" type="file" accept="image/*" className="text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-berry file:px-4 file:py-2 file:text-paper file:transition-colors hover:file:bg-berry-deep" />
           </div>
           <div>
             <label className="mb-1 block text-sm text-ink-soft" htmlFor="extraImages">Additional images</label>
-            <input id="extraImages" name="extraImages" type="file" accept="image/*" multiple className="text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-paper" />
+            <input id="extraImages" name="extraImages" type="file" accept="image/*" multiple className="text-sm text-ink-soft file:mr-3 file:rounded-full file:border-0 file:bg-berry file:px-4 file:py-2 file:text-paper file:transition-colors hover:file:bg-berry-deep" />
           </div>
           <p className="text-xs text-ink-faint">Large photos are automatically resized before upload.</p>
         </div>
@@ -169,7 +169,7 @@ export default function PieceForm({ piece }: { piece?: Painting }) {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-full bg-ink px-7 py-3 text-sm text-paper transition-colors hover:bg-berry-deep disabled:opacity-60"
+          className="btn-primary disabled:opacity-60"
         >
           {busy ? "Saving…" : "Save piece"}
         </button>

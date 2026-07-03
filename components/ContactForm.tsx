@@ -56,11 +56,8 @@ export default function ContactForm() {
         />
       </Field>
 
-      <button
-        type="submit"
-        className="inline-flex items-center gap-2 rounded-full bg-berry px-8 py-4 text-sm text-paper transition-colors hover:bg-berry-deep"
-      >
-        Send it →
+      <button type="submit" className="btn-primary">
+        Send it <span aria-hidden>→</span>
       </button>
     </form>
   );

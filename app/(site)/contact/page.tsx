@@ -47,7 +47,7 @@ export default function ContactPage() {
                       rel="noreferrer"
                       className="group flex items-baseline justify-between gap-6 border-b border-ink/10 pb-3"
                     >
-                      <span className="text-lg text-ink transition-colors group-hover:text-berry-deep">
+                      <span className="text-lg text-ink transition-colors group-hover:text-berry">
                         {s.label}
                       </span>
                       <span className="text-sm text-ink-faint">{s.handle}</span>

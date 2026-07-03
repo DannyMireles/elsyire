@@ -16,11 +16,8 @@ export default function CheckoutSuccessPage() {
         packing and delivery. Thank you for giving a piece a home.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
-        <Link
-          href="/gallery"
-          className="rounded-full bg-berry px-7 py-3.5 text-sm text-paper transition-colors hover:bg-berry-deep"
-        >
-          Back to the piece
+        <Link href="/gallery" className="btn-primary">
+          Back to the work
         </Link>
         <a href={`mailto:${site.email}`} className="link-underline px-1 py-3.5 text-sm text-ink-soft hover:text-berry">
           {site.email}

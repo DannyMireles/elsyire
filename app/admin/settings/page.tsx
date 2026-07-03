@@ -51,7 +51,7 @@ export default async function SettingsPage({
             </div>
           </div>
 
-          <button type="submit" className="rounded-full bg-ink px-7 py-3 text-sm text-paper transition-colors hover:bg-berry-deep">
+          <button type="submit" className="btn-primary">
             Save settings
           </button>
         </form>

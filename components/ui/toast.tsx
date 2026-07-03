@@ -111,11 +111,7 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
                     a.onClick();
                     onClose();
                   }}
-                  className={
-                    a.variant === "primary"
-                      ? "rounded-full bg-ink px-4 py-1.5 text-sm text-paper transition-colors hover:bg-berry-deep"
-                      : "rounded-full px-4 py-1.5 text-sm text-ink-soft transition-colors hover:text-ink"
-                  }
+                  className={a.variant === "primary" ? "btn-primary btn-sm" : "btn-ghost btn-sm"}
                 >
                   {a.label}
                 </button>
